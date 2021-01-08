@@ -11,19 +11,25 @@ We collect two latest published NA24385 (also called HG002) human genome assembl
 
 ```sh
 echo "Download maternal haplotype from Wenger."
-curl-s https://downloads.pacbcloud.com/public/publications/2019-HG002-CCS/asm/HG002_canu_maternal.fasta > assemblies/HG002_canu_maternal.fasta
+curl-s https://downloads.pacbcloud.com/public/publications/2019-HG002-CCS/asm/HG002_canu_maternal.fasta \
+    > assemblies/HG002_canu_maternal.fasta
 echo "Download paternal haplotype from Wenger."
-curl-s https://downloads.pacbcloud.com/public/publications/2019-HG002-CCS/asm/HG002_canu_paternal.fasta > assemblies/HG002_canu_paternal.fasta
+curl-s https://downloads.pacbcloud.com/public/publications/2019-HG002-CCS/asm/HG002_canu_paternal.fasta \
+    > assemblies/HG002_canu_paternal.fasta
 echo "Download haplotype H1 from Garg."
-curl-s ftp://ftp.dfci.harvard.edu/pub/hli/whdenovo/asm/NA24385-denovo-H1.fa.gz > assemblies/NA24385-denovo-H1.fa.gz
+curl-s ftp://ftp.dfci.harvard.edu/pub/hli/whdenovo/asm/NA24385-denovo-H1.fa.gz \
+    > assemblies/NA24385-denovo-H1.fa.gz
 echo "Download haplotype H2 from Garg."
-curl-s ftp://ftp.dfci.harvard.edu/pub/hli/whdenovo/asm/NA24385-denovo-H2.fa.gz > assemblies/NA24385-denovo-H2.fa.gz
+curl-s ftp://ftp.dfci.harvard.edu/pub/hli/whdenovo/asm/NA24385-denovo-H2.fa.gz \
+    > assemblies/NA24385-denovo-H2.fa.gz
 ```
 3. Download hg19 reference with decoys and map non-ACGT characters to N
 ```sh
-curl -s ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz > ref/human_hs37d5.fasta.gz
+curl -s ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz
+    > ref/human_hs37d5.fasta.gz
 gunzip ref/human_hs37d5.fasta.gz
-sed -i '/^[^>]/ y/BDEFHIJKLMNOPQRSUVWXYZbdefhijklmnopqrsuvwxyz/NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN/' ref/human_hs37d5.fasta
+sed -i '/^[^>]/ y/BDEFHIJKLMNOPQRSUVWXYZbdefhijklmnopqrsuvwxyz/NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN/' \
+    ref/human_hs37d5.fasta
 ```
 
 # Alignment
@@ -39,8 +45,10 @@ cat <(zcat assemblies/NA24385-denovo-H1.fa.gz | sed 's/>/>cutesvh1_/g') \
 5. Contigs alignment
 ```sh
 conda install minimap2 -c bioconda
-minimap2 --paf-no-hit -a -x asm5 --cs -r 2k -t 8 ref/human_hs37d5.fasta assemblies/HG002_wenger.fasta > alns/HG002_wenger.sam
-minimap2 --paf-no-hit -a -x asm5 --cs -r 2k -t 8 ref/human_hs37d5.fasta assemblies/HG002_garg.fasta > alns/HG002_garg.sam
+minimap2 --paf-no-hit -a -x asm5 --cs -r 2k -t 8 ref/human_hs37d5.fasta assemblies/HG002_wenger.fasta \
+    > alns/HG002_wenger.sam
+minimap2 --paf-no-hit -a -x asm5 --cs -r 2k -t 8 ref/human_hs37d5.fasta assemblies/HG002_garg.fasta \
+    > alns/HG002_garg.sam
 ```
 6. Alignments post-processing
 ```sh
