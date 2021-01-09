@@ -75,5 +75,5 @@ python3 cuteSV/src/cuteSV/diploid_calling.py calls/HG002_garg.vcf calls/HG002_ga
 # Evaluation
 |Assembly|F1 %|Precision %|Recall %|GT-F1 %|GT-Precision %|GT-Recall %|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|[_Wenger et al_](https://doi.org/10.1038/s41587-019-0217-9)| --| --| --| --| --| --|
+|[_Wenger et al_](https://doi.org/10.1038/s41587-019-0217-9)| **90.48**| 90.08| 90.89| **82.19**| 76.07| 89.39|
 |[_Garg et al_](https://doi.org/10.1038/s41587-020-0711-0)| **94.21**| 92.20| 96.30| **93.16**| 90.29| 96.22|
