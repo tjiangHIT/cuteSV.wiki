@@ -66,14 +66,24 @@ cd cuteSV && python3 setup install && cd ..
 ```
 8. Diploid-assembly-based SV calling
 ```sh
-cuteSV alns/HG002_wenger.bam ref/human_hs37d5.fasta calls/HG002_wenger.vcf ./ -s 1 --genotype --report_readid
+cuteSV alns/HG002_wenger.bam ref/human_hs37d5.fasta calls/HG002_wenger.vcf ./ \
+    -s 1 --genotype --report_readid -mi 500 -md 500 \
+    --max_cluster_bias_INS 1000 \
+    --diff_ratio_merging_INS 0.9 \
+    --max_cluster_bias_DEL 1000 \
+    --diff_ratio_merging_DEL 0.5
 python3 cuteSV/src/cuteSV/diploid_calling.py calls/HG002_wenger.vcf calls/HG002_wenger_final.vcf
-cuteSV alns/HG002_garg.bam ref/human_hs37d5.fasta calls/HG002_garg.vcf ./ -s 1 --genotype --report_readid -mi 500 -md 500
+cuteSV alns/HG002_garg.bam ref/human_hs37d5.fasta calls/HG002_garg.vcf ./ \
+    -s 1 --genotype --report_readid -mi 500 -md 500 \
+    --max_cluster_bias_INS 1000 \
+    --diff_ratio_merging_INS 0.9 \
+    --max_cluster_bias_DEL 1000 \
+    --diff_ratio_merging_DEL 0.5
 python3 cuteSV/src/cuteSV/diploid_calling.py calls/HG002_garg.vcf calls/HG002_garg_final.vcf
 ```
 
 # Evaluation
 |Assembly|F1 %|Precision %|Recall %|GT-F1 %|GT-Precision %|GT-Recall %|
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|[_Wenger et al_](https://doi.org/10.1038/s41587-019-0217-9)| **90.48**| 90.08| 90.89| **82.19**| 76.07| 89.39|
-|[_Garg et al_](https://doi.org/10.1038/s41587-020-0711-0)| **95.53**| 94.37| 96.72| **94.42**| 92.23| 96.65|
+|[_Wenger et al_](https://doi.org/10.1038/s41587-019-0217-9)| **92.18**| 93.32| 91.08| **84.09**| 79.17| 89.65|
+|[_Garg et al_](https://doi.org/10.1038/s41587-020-0711-0)| **96.09**| 95.61| 96.58| **95.29**| 94.09| 96.52|
