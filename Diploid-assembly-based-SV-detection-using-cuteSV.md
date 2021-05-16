@@ -67,14 +67,14 @@ cd cuteSV && python3 setup install && cd ..
 8. Diploid-assembly-based SV calling
 ```sh
 cuteSV alns/HG002_wenger.bam ref/human_hs37d5.fasta calls/HG002_wenger.vcf ./ \
-    -s 1 --genotype --report_readid -mi 500 -md 500 \
+    -s 1 --genotype --report_readid -p -1 -mi 500 -md 500 \
     --max_cluster_bias_INS 1000 \
     --diff_ratio_merging_INS 0.9 \
     --max_cluster_bias_DEL 1000 \
     --diff_ratio_merging_DEL 0.5
 python3 cuteSV/src/cuteSV/diploid_calling.py calls/HG002_wenger.vcf calls/HG002_wenger_final.vcf
 cuteSV alns/HG002_garg.bam ref/human_hs37d5.fasta calls/HG002_garg.vcf ./ \
-    -s 1 --genotype --report_readid -mi 500 -md 500 \
+    -s 1 --genotype --report_readid -p -1 -mi 500 -md 500 \
     --max_cluster_bias_INS 1000 \
     --diff_ratio_merging_INS 0.9 \
     --max_cluster_bias_DEL 1000 \
