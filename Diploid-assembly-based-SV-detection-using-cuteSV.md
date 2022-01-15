@@ -1,5 +1,9 @@
 With the well acquisition of haplotype-resolved or phased genome assembly, it has great potential for detection of phased SVs. We wrote a script that post-process the typically cuteSV callsets from assembly alignments to generate the diploid-assembly-based SV calls. Here we show a simple demo about the performance about this new function. A step-by-step operation is listed below.
 
+### NOTICE
+1. It is beneficial to set **--max_size** as -1 that enables cuteSV to report full-length SVs.
+2. Setting **--max_split_parts** as -1 will apply the alignments with all split segments for SV calling.
+
 # Get data
 1. Create directory structure
 ```sh
